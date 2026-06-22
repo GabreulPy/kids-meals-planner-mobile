@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MenuKIDS Mobile - Planificador de Comidas Rápidas e Infantiles</title>
+  
+  <!-- Mobile App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MenuKIDS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#FAF8F5">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="mobile-app-wrapper">
+    
+    <!-- FIXED TOP APP HEADER -->
+    <header class="app-header">
+      <div class="app-logo">
+        <div class="app-logo-emoji">🍳</div>
+        <h2 class="app-logo-text">MenuKIDS</h2>
+      </div>
+      
+      <div class="app-header-actions">
+        <!-- Filter sheet toggle -->
+        <button class="header-btn" id="open-filters-btn" title="Filtros Especiales">
+          <svg viewBox="0 0 24 24">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+        </button>
+        <!-- Shopping list sheet toggle -->
+        <button class="header-btn" id="open-shopping-btn" title="Lista de Compras">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header-btn-badge" id="shopping-badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE APP BODY -->
+    <main class="app-content">
+      
+      <!-- 1. RECIPES VIEW PANEL -->
+      <section id="recipes-panel" class="view-panel active">
+        <!-- Search bar -->
+        <div class="search-wrapper">
+          <svg class="search-icon-svg" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="mobile-search-input" class="search-input" placeholder="Buscar plato o ingrediente...">
+        </div>
+
+        <!-- Categories horizontal slider -->
+        <div class="categories-slider" id="mobile-categories-container">
+          <button class="category-chip active" data-category="all">Todas</button>
+          <button class="category-chip" data-category="desayuno">🍳 Desayunos</button>
+          <button class="category-chip" data-category="almuerzo">🍲 Almuerzos</button>
+          <button class="category-chip" data-category="cena">🍝 Cenas</button>
+          <button class="category-chip" data-category="jugos-batidos">🥤 Batidos</button>
+          <button class="category-chip" data-category="reposteria">🍪 Repostería</button>
+        </div>
+
+        <!-- Vertical list of recipes -->
+        <div class="recipes-list" id="mobile-recipes-list">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+      <!-- 2. NEVERA TAB (🧊) -->
+      <section id="fridge-panel" class="view-panel">
+        <div class="fridge-header-status">
+          <h3>Ingredientes Disponibles</h3>
+          <span id="mobile-fridge-count" class="card-nutrition-pill" style="background-color: var(--accent-mint); color: white; padding: 0.25rem 0.6rem;">0 / 5</span>
+        </div>
+
+        <!-- Popular ingredients grid -->
+        <div class="fridge-grid" id="mobile-fridge-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+        <!-- Custom ingredient bar -->
+        <div class="mobile-custom-ingredient-bar">
+          <input type="text" id="mobile-custom-input" placeholder="Añadir otro: Ej. remolacha, jícama...">
+          <button class="btn-add-mobile" id="mobile-btn-add-custom">+</button>
+        </div>
+
+        <!-- Matching results list -->
+        <div class="mobile-fridge-results-title">
+          <h4>Recetas Compatibles</h4>
+          <span id="mobile-results-status">Sin ingredientes</span>
+        </div>
+        
+        <div class="recipes-list" id="mobile-fridge-results-list" style="margin-top: 0.5rem;">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+      <!-- 3. PLANNER TAB (📅) -->
+      <section id="planner-panel" class="view-panel">
+        <div class="mobile-planner-actions">
+          <button class="mobile-btn-action generate" id="mobile-btn-generate">
+            <span>✨ Autogenerar Menú Semanal</span>
+          </button>
+          <button class="mobile-btn-action list" id="mobile-btn-show-list">
+            <span>🛒 Ver Lista de Compras</span>
+          </button>
+        </div>
+
+        <!-- Calendar Days Cards (Accordion list) -->
+        <div class="mobile-planner-days-list" id="mobile-planner-days">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FIXED BOTTOM NAVIGATION BAR -->
+    <nav class="app-nav-bar">
+      <button class="tab-item active" data-target="recipes-panel">
+        <svg class="tab-icon" viewBox="0 0 24 24">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Recetas</span>
+      </button>
+      
+      <button class="tab-item" data-target="fridge-panel">
+        <svg class="tab-icon" viewBox="0 0 24 24">
+          <path d="M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="3" y1="14" x2="21" y2="14"/>
+        </svg>
+        <span>Mi Nevera</span>
+      </button>
+      
+      <button class="tab-item" data-target="planner-panel">
+        <svg class="tab-icon" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Mi Plan</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- BOTTOM SHEET: RECIPE DETAILS -->
+  <div class="bottom-sheet" id="sheet-recipe-detail">
+    <div class="bottom-sheet-backdrop"></div>
+    <div class="bottom-sheet-container">
+      <div class="bottom-sheet-drag-handle"></div>
+      
+      <div class="bottom-sheet-header">
+        <h3>Detalles de Receta</h3>
+        <button class="btn-close-sheet" id="close-recipe-sheet-btn">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="bottom-sheet-body" id="sheet-recipe-content">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: GLOBAL FILTERS -->
+  <div class="bottom-sheet" id="sheet-filters">
+    <div class="bottom-sheet-backdrop"></div>
+    <div class="bottom-sheet-container">
+      <div class="bottom-sheet-drag-handle"></div>
+      
+      <div class="bottom-sheet-header">
+        <h3>Filtros Especiales</h3>
+        <button class="btn-close-sheet" id="close-filters-sheet-btn">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="bottom-sheet-body">
+        <div class="bottom-sheet-filters">
+          <div class="filter-mobile-item" id="filter-mobile-picky">
+            <span>🤫 Modo Especial Picky Eaters</span>
+            <span style="font-size: 0.72rem; color: var(--text-secondary);">Camuflar verduras</span>
+          </div>
+          <div class="filter-mobile-item" id="filter-mobile-airfryer">
+            <span>💨 Solo Freidora de Aire</span>
+            <span style="font-size: 0.72rem; color: var(--text-secondary);">Máxima velocidad</span>
+          </div>
+          <div class="filter-mobile-item" id="filter-mobile-zerocook">
+            <span>🧊 Solo Cero Cocción</span>
+            <span style="font-size: 0.72rem; color: var(--text-secondary);">En frío / sin calor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: SHOPPING LIST -->
+  <div class="bottom-sheet" id="sheet-shopping">
+    <div class="bottom-sheet-backdrop"></div>
+    <div class="bottom-sheet-container" style="max-height: 92vh;">
+      <div class="bottom-sheet-drag-handle"></div>
+      
+      <div class="bottom-sheet-header">
+        <h3>🛒 Lista de Compras</h3>
+        <button class="btn-close-sheet" id="close-shopping-sheet-btn">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="bottom-sheet-body">
+        <div class="shopping-items-container" id="mobile-shopping-items" style="max-height: calc(92vh - 200px);">
+          <!-- Rendered dynamically via app.js -->
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1.25rem;">
+          <button class="mobile-btn-action generate" style="flex: 1; padding: 0.75rem;" id="mobile-btn-copy-shopping">📋 Copiar Lista</button>
+          <button class="mobile-btn-action list" style="flex: 1; padding: 0.75rem; background-color: var(--text-secondary);" id="mobile-btn-print-shopping">🖨️ Imprimir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYSTEM TOAST NOTIFICATIONS -->
+  <div class="mobile-toast" id="mobile-toast-msg">Mensaje de sistema</div>
+
+  <!-- Scripts -->
+  <script src="js/recipes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
